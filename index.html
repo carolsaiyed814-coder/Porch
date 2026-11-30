@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porch</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10272e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#e9f0ec;--sf:#fff;--ink:#10272e;--mu:#5b7078;--ln:#cfdcd6;--lk:#f2c94c;--lki:#10272e;--ps:#2f4f5c;--bb:#dfe9e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1a1f;--sf:#15292f;--ink:#eaf3ef;--mu:#93a9b0;--ln:#27414a;--ps:#3c6070;--bb:#1f3a42}}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
+.wrap{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;padding:0 16px}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.03em}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px}
+nav{display:flex;gap:2px;background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:3px}
+nav button{font:inherit;font-weight:600;font-size:14px;border:0;background:none;color:var(--mu);padding:7px 11px;border-radius:99px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.view{display:none;flex:1;min-height:0;flex-direction:column}
+.view.on{display:flex}
+.btn{font:inherit;font-weight:600;border:0;border-radius:99px;padding:11px 20px;background:var(--ink);color:var(--bg);cursor:pointer;margin-top:10px}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--ln)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 14px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+.note{color:var(--mu);font-size:13px;line-height:1.4}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lk);outline-offset:2px}
+#auth{justify-content:center}
+#auth h1{font-size:30px;letter-spacing:-.02em;margin:6px 0 14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;margin:14px 0 4px}
+.chk input{width:auto;margin-top:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;color:var(--mu);font-size:14px;padding:0 2px 8px}
+.bar .btn{margin:0;padding:6px 14px;font-size:13px}
+.deck{flex:1;min-height:0;position:relative;margin:4px 0 14px}
+.card{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--ps);border:1px solid var(--ln);touch-action:none;user-select:none;cursor:grab;box-shadow:0 10px 28px rgba(16,39,46,.18)}
+.card.next{transform:scale(.95) translateY(10px);pointer-events:none}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.info{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;color:#fff;background:linear-gradient(transparent,rgba(8,22,27,.88))}
+.info h2{margin:0;font-size:27px;font-weight:800}
+.info p{margin:4px 0 8px;font-size:15px;line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:3px 10px}
+.stamp{position:absolute;top:26px;font-weight:800;font-size:30px;border:3px solid;border-radius:10px;padding:2px 12px;opacity:0}
+.stamp.l{left:20px;color:var(--lk);border-color:var(--lk);transform:rotate(-12deg)}
+.stamp.p{right:20px;color:#fff;border-color:#fff;transform:rotate(12deg)}
+.acts{display:flex;justify-content:center;gap:28px;padding-bottom:14px}
+.acts button{width:66px;height:66px;border-radius:50%;border:0;cursor:pointer;font-size:28px;font-weight:700}
+#bP{background:var(--ps);color:#fff}
+#bL{background:var(--lk);color:var(--lki)}
+.empty{margin:auto;text-align:center;max-width:280px;color:var(--mu);line-height:1.45}
+.empty h3{color:var(--ink);font-size:21px;margin:0 0 8px}
+.list,.msgs,.form{overflow-y:auto;flex:1}
+.row{display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:12px 2px;cursor:pointer}
+.av{width:50px;height:50px;border-radius:50%;object-fit:cover;background:var(--ps);flex:none}
+.chead{display:flex;align-items:center;gap:10px;padding:4px 0 10px;border-bottom:1px solid var(--ln)}
+.chead .btn{margin:0 0 0 auto;padding:6px 12px;font-size:13px}
+.chead>button:first-child{font:inherit;font-weight:600;background:none;border:0;color:var(--ink);cursor:pointer}
+.msgs{display:flex;flex-direction:column;gap:8px;padding:14px 0}
+.m{max-width:78%;padding:9px 13px;border-radius:18px;font-size:15px;line-height:1.35;background:var(--bb);overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--lk);color:var(--lki)}
+.send{display:flex;gap:8px;padding:8px 0 14px}
+.send .btn{margin:0}
+.two{display:flex;gap:10px}.two>*{flex:1}
+.pv{width:96px;height:96px;border-radius:18px;object-fit:cover;background:var(--ps);display:block;margin-top:6px}
+.ov{position:fixed;inset:0;background:rgba(8,22,27,.82);display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+.pop{background:var(--sf);border-radius:24px;padding:24px 22px;max-width:340px;width:100%}
+.pop h3{font-size:26px;margin:0 0 10px}
+.pop .btn{display:block;width:100%}
+</style>
+</head>
+<body>
+<div class="wrap" id="auth">
+  <div class="logo">Porch</div>
+  <h1>Meet someone nearby</h1>
+  <label for="em">Email</label><input id="em" type="email" autocomplete="email">
+  <label for="pw">Password (6+ characters)</label><input id="pw" type="password" autocomplete="current-password">
+  <label class="chk"><input type="checkbox" id="ok"><span>I am 18 or older and I agree to the <a href="privacy.html">privacy policy</a>.</span></label>
+  <button class="btn" id="up">Create account</button>
+  <button class="btn alt" id="in">Sign in</button>
+  <p class="note" id="amsg" role="alert"></p>
+</div>
+
+<div class="wrap" id="main" hidden>
+  <header>
+    <div class="logo">Porch</div>
+    <nav role="tablist">
+      <button id="tD" aria-selected="true">Discover</button>
+      <button id="tM" aria-selected="false">Matches</button>
+      <button id="tP" aria-selected="false">Profile</button>
+    </nav>
+  </header>
+  <section class="view on" id="vD">
+    <div class="bar"><span id="fsum"></span><button class="btn alt" id="bF">Filters</button></div>
+    <div class="deck" id="deck"></div>
+    <div class="acts"><button id="bP" aria-label="Pass">✕</button><button id="bL" aria-label="Like">♥</button></div>
+  </section>
+  <section class="view" id="vM"><div class="list" id="list"></div></section>
+  <section class="view" id="vC">
+    <div class="chead"><button id="back">‹ Matches</button><img class="av" id="cav" alt="" style="width:36px;height:36px"><strong id="cname"></strong><button class="btn alt" id="rep">Report</button><button class="btn alt" id="blk">Block</button></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="send"><input id="inp" placeholder="Say hello" maxlength="500" autocomplete="off" aria-label="Message"><button class="btn" id="go">Send</button></div>
+  </section>
+  <section class="view" id="vP">
+    <div class="form">
+      <p class="note" id="intro"></p>
+      <label for="pn">First name</label><input id="pn" maxlength="40" autocomplete="given-name">
+      <div class="two"><div><label for="pa">Age</label><input id="pa" type="number" min="18" max="99" inputmode="numeric"></div><div><label for="pr">Province</label><select id="pr"></select></div></div>
+      <div class="two"><div><label for="pg">I am</label><select id="pg"><option value="">Choose</option><option value="woman">A woman</option><option value="man">A man</option><option value="nonbinary">Non-binary</option></select></div><div><label for="ps">Show me</label><select id="ps"><option value="">Choose</option><option value="women">Women</option><option value="men">Men</option><option value="everyone">Everyone</option></select></div></div>
+      <label for="pb">About you</label><textarea id="pb" maxlength="300" rows="3"></textarea>
+      <label for="pt">Interests, separated by commas</label><input id="pt" maxlength="60">
+      <label for="pf">Photo</label><input id="pf" type="file" accept="image/*"><img class="pv" id="pv" alt="" hidden>
+      <p class="note" id="perr" role="alert"></p>
+      <button class="btn" id="psave">Save profile</button>
+      <button class="btn alt" id="out">Sign out</button>
+    </div>
+  </section>
+</div>
+
+<div class="ov" id="fo" hidden><div class="pop"><h3>Filters</h3>
+  <div class="two"><div><label for="fa1">Age from</label><input id="fa1" type="number" min="18" max="99" inputmode="numeric"></div><div><label for="fa2">Age to</label><input id="fa2" type="number" min="18" max="99" inputmode="numeric"></div></div>
+  <label for="fp">Province</label><select id="fp"></select>
+  <button class="btn" id="fok" style="margin-top:18px">Show results</button><button class="btn alt" id="frs">Reset</button></div></div>
+<div class="ov" id="mo" hidden><div class="pop" style="text-align:center"><h3>It’s a match</h3><p class="note" id="mt"></p><button class="btn" id="mmsg">Send a message</button><button class="btn alt" id="mkeep">Keep swiping</button></div></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,getDocs,addDoc,collection,query,where,orderBy,limit,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// STEP: replace these four values with the ones from your Firebase project (Project settings > Your apps > Web app).
+const firebaseConfig={apiKey:"AIzaSyAZlig8VMLTH3ksYppk69WgFE9LtRwzDgQ",authDomain:"porch-8b01d.firebaseapp.com",projectId:"porch-8b01d",appId:"1:406932933470:web:20c94c714c875d1f981dcf"};
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const img=s=>(typeof s==="string"&&s.startsWith("data:image/jpeg;base64,"))?s:"";
+const PROV=["Eastern Cape","Free State","Gauteng","KwaZulu-Natal","Limpopo","Mpumalanga","Northern Cape","North West","Western Cape"];
+let U=null,ME=null,ALL=[],D=[],i=0,F={a1:18,a2:99,pr:""},busy=false,unsub=null,cur=null,photo="",BL=new Set(),UC={};
+const say=(id,t)=>{$(id).textContent=t};
+
+PROV.forEach(p=>{["pr","fp"].forEach(id=>{const o=document.createElement("option");o.value=o.textContent=p;$(id).appendChild(o)})});
+{const o=document.createElement("option");o.value="";o.textContent="Anywhere in SA";$("fp").prepend(o);$("fp").value=""}
+
+/* ---------- auth ---------- */
+const errs={"auth/email-already-in-use":"That email already has an account. Try Sign in.","auth/invalid-credential":"Wrong email or password.","auth/weak-password":"Use a password with at least 6 characters.","auth/invalid-email":"That email doesn’t look right."};
+$("up").onclick=async()=>{
+  if(!$("ok").checked)return say("amsg","Please confirm you are 18 or older and agree to the privacy policy.");
+  try{await createUserWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}catch(e){say("amsg",errs[e.code]||"Couldn’t sign up: "+e.code)}
+};
+$("in").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}catch(e){say("amsg",errs[e.code]||"Couldn’t sign in: "+e.code)}};
+$("out").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+  U=u;$("auth").hidden=!!u;$("main").hidden=!u;
+  if(!u){ME=null;return}
+  const s=await getDoc(doc(db,"users",u.uid));
+  if(s.exists()){ME=s.data();fill();show("vD");load()}
+  else{say("intro","Welcome to Porch. Create your profile to start.");show("vP")}
+});
+
+/* ---------- navigation ---------- */
+function show(v){
+  ["vD","vM","vC","vP"].forEach(x=>$(x).classList.toggle("on",x===v));
+  $("tD").setAttribute("aria-selected",v==="vD");$("tM").setAttribute("aria-selected",v==="vM"||v==="vC");$("tP").setAttribute("aria-selected",v==="vP");
+}
+$("tD").onclick=()=>ME&&show("vD");
+$("tM").onclick=()=>{if(ME){drawM();show("vM")}};
+$("tP").onclick=()=>show("vP");
+$("back").onclick=()=>{unsub&&unsub();drawM();show("vM")};
+
+/* ---------- profile ---------- */
+function fill(){$("pn").value=ME.name;$("pa").value=ME.age;$("pr").value=ME.prov;$("pg").value=ME.gender;$("ps").value=ME.seeking;$("pb").value=ME.bio||"";$("pt").value=(ME.tags||[]).join(", ");if(img(ME.photo)){$("pv").src=ME.photo;$("pv").hidden=false}}
+$("pf").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const im=new Image();
+  im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.7);$("pv").src=photo;$("pv").hidden=false};
+  im.src=URL.createObjectURL(f);
+};
+$("psave").onclick=async()=>{
+  const n=$("pn").value.trim(),a=parseInt($("pa").value),ph=photo||(ME&&ME.photo)||"";
+  if(!n)return say("perr","Add your first name.");
+  if(!(a>=18))return say("perr","You must be 18 or older to use Porch.");
+  if(!$("pg").value||!$("ps").value||!$("pr").value)return say("perr","Choose who you are, who you want to see, and your province.");
+  if(!ph)return say("perr","Add a photo.");
+  const d={name:n,age:a,gender:$("pg").value,seeking:$("ps").value,prov:$("pr").value,bio:$("pb").value.trim(),tags:$("pt").value.split(",").map(s=>s.trim()).filter(Boolean).slice(0,5),photo:ph};
+  try{await setDoc(doc(db,"users",U.uid),d);ME=d;say("perr","");show("vD");load()}catch(e){say("perr","Couldn’t save: "+e.code)}
+};
+
+/* ---------- discover ---------- */
+const want=(a,b)=>a.seeking==="everyone"||(a.seeking==="women"&&b.gender==="woman")||(a.seeking==="men"&&b.gender==="man");
+async function load(){
+  const [us,sw,bl]=await Promise.all([
+    getDocs(query(collection(db,"users"),limit(100))),
+    getDocs(query(collection(db,"swipes"),where("from","==",U.uid))),
+    getDocs(query(collection(db,"blocks"),where("by","==",U.uid)))]);
+  const seen=new Set();sw.forEach(d=>seen.add(d.data().to));BL=new Set();bl.forEach(d=>{seen.add(d.data().to);BL.add(d.data().to)});
+  ALL=[];us.forEach(d=>{const p=d.data();p.id=d.id;UC[d.id]=p;if(d.id!==U.uid&&!seen.has(d.id)&&want(ME,p)&&want(p,ME))ALL.push(p)});
+  applyF();
+}
+function applyF(){D=ALL.filter(p=>p.age>=F.a1&&p.age<=F.a2&&(!F.pr||p.prov===F.pr));i=0;render();$("bF").textContent=(F.a1>18||F.a2<99||F.pr)?"Filters on":"Filters"}
+function cardHTML(p,next){return `<div class="card${next?" next":""}"><img src="${img(p.photo)}" alt=""><div class="stamp l">Like</div><div class="stamp p">Pass</div><div class="info"><h2>${esc(p.name)}, ${esc(p.age)}</h2><p>${esc(p.prov)}${p.bio?" · "+esc(p.bio):""}</p><div class="tags">${(p.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div></div></div>`}
+function render(){
+  const d=$("deck");$("fsum").textContent=Math.max(0,D.length-i)+" people to see";
+  $("bP").disabled=$("bL").disabled=i>=D.length;
+  if(i>=D.length){d.innerHTML='<div class="empty"><h3>No one new right now</h3><p>Try wider filters, or check back later as more people join.</p><button class="btn" id="rf">Refresh</button></div>';$("rf").onclick=load;return}
+  d.innerHTML=(D[i+1]?cardHTML(D[i+1],true):"")+cardHTML(D[i]);bind(d.lastElementChild);
+}
+function bind(c){
+  let sx,sy,dx=0,dr=false;const L=c.querySelector(".l"),X=c.querySelector(".p");
+  c.onpointerdown=e=>{dr=true;sx=e.clientX;sy=e.clientY;c.setPointerCapture(e.pointerId);c.style.transition="none"};
+  c.onpointermove=e=>{if(!dr)return;dx=e.clientX-sx;c.style.transform=`translate(${dx}px,${(e.clientY-sy)*.3}px) rotate(${dx/18}deg)`;L.style.opacity=Math.max(0,Math.min(1,dx/90));X.style.opacity=Math.max(0,Math.min(1,-dx/90))};
+  c.onpointerup=c.onpointercancel=()=>{if(!dr)return;dr=false;if(Math.abs(dx)>100)fly(dx>0?1:-1);else{c.style.transition="transform .2s";c.style.transform="";L.style.opacity=X.style.opacity=0}dx=0};
+}
+function fly(dir){
+  if(busy||i>=D.length)return;busy=true;const c=$("deck").lastElementChild;
+  c.style.transition="transform .25s ease-in";c.style.transform=`translate(${dir*500}px,-40px) rotate(${dir*25}deg)`;
+  setTimeout(()=>{busy=false;decide(dir)},230);
+}
+async function decide(dir){
+  const p=D[i];i++;render();
+  try{
+    await setDoc(doc(db,"swipes",U.uid+"_"+p.id),{from:U.uid,to:p.id,like:dir>0,t:serverTimestamp()});
+    if(dir>0){
+      const r=await getDoc(doc(db,"swipes",p.id+"_"+U.uid));
+      if(r.exists()&&r.data().like){
+        const ids=[U.uid,p.id].sort();
+        await setDoc(doc(db,"matches",ids.join("_")),{users:ids,t:serverTimestamp()});
+        cur={mid:ids.join("_"),p};say("mt","You and "+p.name+" liked each other.");$("mo").hidden=false;
+      }
+    }
+  }catch(e){console.error(e)}
+}
+$("bL").onclick=()=>fly(1);$("bP").onclick=()=>fly(-1);
+$("mkeep").onclick=()=>{$("mo").hidden=true};
+$("mmsg").onclick=()=>{$("mo").hidden=true;openChat(cur.mid,cur.p)};
+document.addEventListener("keydown",e=>{if(!$("vD").classList.contains("on")||!$("fo").hidden||!$("mo").hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight")fly(1);if(e.key==="ArrowLeft")fly(-1)});
+
+/* ---------- filters ---------- */
+$("bF").onclick=()=>{$("fa1").value=F.a1;$("fa2").value=F.a2;$("fp").value=F.pr;$("fo").hidden=false};
+$("fok").onclick=()=>{F={a1:Math.max(18,parseInt($("fa1").value)||18),a2:Math.min(99,parseInt($("fa2").value)||99),pr:$("fp").value};$("fo").hidden=true;applyF()};
+$("frs").onclick=()=>{F={a1:18,a2:99,pr:""};$("fo").hidden=true;applyF()};
+
+/* ---------- matches and chat ---------- */
+async function userOf(id){if(UC[id])return UC[id];const s=await getDoc(doc(db,"users",id));if(!s.exists())return null;const p=s.data();p.id=id;return UC[id]=p}
+async function drawM(){
+  const l=$("list");
+  const q=await getDocs(query(collection(db,"matches"),where("users","array-contains",U.uid)));
+  const rows=[];
+  for(const d of q.docs){const oid=d.data().users.find(x=>x!==U.uid);if(BL.has(oid))continue;const p=await userOf(oid);if(p)rows.push({mid:d.id,p})}
+  if(!rows.length){l.innerHTML='<div class="empty" style="height:100%;display:flex;flex-direction:column;justify-content:center"><h3>No matches yet</h3><p>Like someone on Discover. When they like you back, they show up here.</p></div>';return}
+  l.innerHTML="";
+  rows.forEach(r=>{const b=document.createElement("button");b.className="row";b.innerHTML=`<img class="av" src="${img(r.p.photo)}" alt=""><strong>${esc(r.p.name)}</strong>`;b.onclick=()=>openChat(r.mid,r.p);l.appendChild(b)});
+}
+function openChat(mid,p){
+  cur={mid,p};$("cname").textContent=p.name;$("cav").src=img(p.photo);show("vC");unsub&&unsub();
+  unsub=onSnapshot(query(collection(db,"matches",mid,"messages"),orderBy("t")),s=>{
+    const b=$("msgs");b.innerHTML="";
+    s.forEach(d=>{const m=d.data(),e=document.createElement("div");e.className="m"+(m.from===U.uid?" me":"");e.textContent=m.text;b.appendChild(e)});
+    b.scrollTop=b.scrollHeight;
+  });
+}
+async function send(){
+  const v=$("inp").value.trim();if(!v||!cur)return;$("inp").value="";
+  try{await addDoc(collection(db,"matches",cur.mid,"messages"),{from:U.uid,text:v.slice(0,500),t:serverTimestamp()})}catch(e){console.error(e)}
+}
+$("go").onclick=send;$("inp").onkeydown=e=>{if(e.key==="Enter")send()};
+$("rep").onclick=async()=>{if(!confirm("Report "+cur.p.name+" to the Porch team?"))return;try{await addDoc(collection(db,"reports"),{by:U.uid,about:cur.p.id,match:cur.mid,t:serverTimestamp()});alert("Thanks. We’ll review this report.")}catch(e){alert("Couldn’t send the report. Try again.")}};
+$("blk").onclick=async()=>{if(!confirm("Block "+cur.p.name+"? You won’t see each other again."))return;try{await setDoc(doc(db,"blocks",U.uid+"_"+cur.p.id),{by:U.uid,to:cur.p.id});BL.add(cur.p.id);$("back").onclick()}catch(e){alert("Couldn’t block. Try again.")}};
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
